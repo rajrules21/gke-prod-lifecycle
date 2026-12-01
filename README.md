@@ -6,6 +6,10 @@ An end-to-end, hands-on **Google Kubernetes Engine (GKE)** operations repository
 
 ## Architecture Overview
 
+### Topology View
+![GKE Production Cluster and Application Lifecycle Topology](./docs/architecture-drawio-style.png)
+
+### Detailed Component View
 ![GKE Production Cluster and Application Lifecycle Architecture](./docs/architecture.png)
 
 ---
@@ -19,8 +23,10 @@ gke-prod-lifecycle/
 ├── README.md                              # Project overview, architecture diagram, and SRE guide
 ├── spec.md                                # Functional specification across all three modules
 ├── docs/
-│   ├── architecture.png                   # High-resolution GKE lifecycle & HA architecture diagram
-│   ├── architecture.svg                   # Editable vector source for the architecture diagram
+│   ├── architecture.png                   # Detailed GKE lifecycle & HA component diagram
+│   ├── architecture.svg                   # Editable vector source for the detailed diagram
+│   ├── architecture-drawio-style.png      # Topology / icon-flow architecture diagram
+│   ├── architecture-drawio-style.svg      # Editable vector source for the topology diagram
 │   └── readiness-probe-runbook.md         # Incident triage & remediation runbook for Module 2 lab
 ├── scripts/
 │   ├── common.sh                          # Shared defaults, validation helpers, and logging utilities
