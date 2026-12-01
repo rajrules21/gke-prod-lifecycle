@@ -66,7 +66,7 @@ gke-prod-lifecycle/
 - **Readiness Probe Debugging Lab (`manifests/02-lab-broken-probe/` + [`docs/readiness-probe-runbook.md`](./docs/readiness-probe-runbook.md)):** Reproduces a real `Running` (`0/1 READY`) outage with empty Service Endpoints caused by a broken `readinessProbe` path, alongside step-by-step `kubectl describe` triage and remediation.
 - **High-Availability Architecture (`manifests/03-ha-prod/`):** Combines 3 replicas, `RollingUpdate` (`maxUnavailable: 0`, `maxSurge: 1`), `preStop` graceful connection draining, `podAntiAffinity` across `kubernetes.io/hostname`, tuned `readinessProbe` + `livenessProbe`, and a `PodDisruptionBudget` (`minAvailable: 2`).
 
-### 3. Day-2 Operations & Zero-Downtime Rollouts
+### 3. Production Operations, Scaling & Zero-Downtime Rollouts
 - **Observability & Scaling (`scripts/03-inspect-and-scale.sh`):** Inspects deployments, ReplicaSets, pods, PDBs, and aggregated logs (`kubectl logs -l ...`), runs imperative scaling, and applies CPU-based `HorizontalPodAutoscaler` (`autoscaling/v2`).
 - **Zero-Downtime Updates & Rollbacks (`scripts/04-zero-downtime-rollout.sh`):** Polls the Service HTTP endpoint continuously while rolling out `v1` → `v2`, asserts zero non-200 responses, inspects `kubectl rollout history`, and optionally executes `kubectl rollout undo`.
 

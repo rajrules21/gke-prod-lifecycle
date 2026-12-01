@@ -1,7 +1,7 @@
 # GKE Production Cluster & Application Lifecycle — Functional Specification
 
 ## 1. Purpose & High-Level Constraints
-Build an end-to-end, reproducible **Google Kubernetes Engine (GKE) Production Operations Lab** using `gcloud` CLI automation scripts and Kubernetes YAML manifests. The repository must cover the complete lifecycle of provisioning a production-grade GKE cluster, hardening application deployments, troubleshooting misconfigurations, and executing zero-downtime Day-2 rollouts.
+Build an end-to-end, reproducible **Google Kubernetes Engine (GKE) Production Operations Lab** using `gcloud` CLI automation scripts and Kubernetes YAML manifests. The repository must cover the complete lifecycle of provisioning a production-grade GKE cluster, hardening application deployments, troubleshooting misconfigurations, and executing zero-downtime production rollouts.
 
 - **Target Platform & Tooling:**
   - Google Cloud CLI (`gcloud`) for GKE cluster and node-pool lifecycle management.
@@ -60,7 +60,7 @@ Build an end-to-end, reproducible **Google Kubernetes Engine (GKE) Production Op
 
 ---
 
-## 4. Module 3: Day-2 Application Lifecycle & Zero-Downtime Rollouts
+## 4. Module 3: Production Operations, Scaling & Zero-Downtime Rollouts
 
 ### 4.1 Status Inspection & Telemetry
 - Scripted or documented commands covering:
