@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gke-web-api
+  namespace: prod-app
+  labels:
+    app: gke-web-api
+spec:
+  type: LoadBalancer
+  selector:
+    app: gke-web-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

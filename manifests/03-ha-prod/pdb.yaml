@@ -1,0 +1,12 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gke-web-api-pdb
+  namespace: prod-app
+  labels:
+    app: gke-web-api
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: gke-web-api

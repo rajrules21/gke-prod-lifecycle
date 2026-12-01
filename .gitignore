@@ -1,0 +1,12 @@
+# Local kubeconfig / credentials
+*.kubeconfig
+kubeconfig*
+.env
+.env.*
+!.env.example
+
+# Temporary logs & runtime outputs
+*.log
+/tmp/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-app-template
+  namespace: prod-app
+  labels:
+    app: gke-web-api
+data:
+  default.conf.template: |
+    server {
+        listen 8080;
+        server_name _;
+
+        location = /healthz {
+            access_log off;
+            default_type text/plain;
+            return 200 "ok\n";
+        }
+
+        location / {
+            default_type application/json;
+            return 200 '{"status":"ok","version":"${APP_VERSION}","env":"${APP_ENV}","log_level":"${LOG_LEVEL}","pod":"${HOSTNAME}"}\n';
+        }
+    }

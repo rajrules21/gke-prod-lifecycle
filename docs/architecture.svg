@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F9D58"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="980" fill="#FFFFFF"/>
+
+  <!-- Title Bar -->
+  <text x="40" y="42" font-size="22" font-weight="700" fill="#111827">GKE Production Cluster &amp; Application Lifecycle Architecture</text>
+  <text x="40" y="66" font-size="13" fill="#4B5563">Automated GKE provisioning (gcloud), HA workload scheduling (PDB + Anti-Affinity + HPA), Readiness Probe Triage, and Zero-Downtime v1 -&gt; v2 Rollouts</text>
+
+  <!-- LEFT COLUMN: External Actors -->
+  <!-- SRE / Operator Box -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="135" width="215" height="175" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="147" cy="172" r="18" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <circle cx="147" cy="167" r="6" fill="#0284C7"/>
+    <path d="M135 184 c0-6 24-6 24 0" fill="#0284C7"/>
+    <text x="147" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">SRE / Platform Engineer</text>
+    <rect x="58" y="226" width="179" height="30" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="147" y="245" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E293B">gcloud CLI (Cluster &amp; Pools)</text>
+    <rect x="58" y="264" width="179" height="30" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="147" y="283" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E293B">kubectl CLI (Manifests &amp; Rollout)</text>
+  </g>
+
+  <!-- Clients / HTTP Poller Box -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="435" width="215" height="145" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <rect x="122" y="454" width="50" height="32" rx="4" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+    <line x1="134" y1="492" x2="160" y2="492" stroke="#4F46E5" stroke-width="2"/>
+    <text x="147" y="514" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Clients &amp; Traffic</text>
+    <text x="147" y="534" text-anchor="middle" font-size="11.5" fill="#475569">HTTP Requests + Rollout</text>
+    <text x="147" y="550" text-anchor="middle" font-size="11.5" fill="#475569">Availability Poller (04-rollout.sh)</text>
+    <text x="147" y="568" text-anchor="middle" font-size="11" font-weight="600" fill="#0F9D58">Verifies 0 dropped requests</text>
+  </g>
+
+  <!-- GitHub / Repo Scripts Box -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="675" width="215" height="190" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="147" y="702" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Automation &amp; Manifests</text>
+    <line x1="56" y1="712" x2="238" y2="712" stroke="#E2E8F0"/>
+    <text x="58" y="732" font-size="11" font-weight="600" fill="#1E293B">01-create-cluster.sh</text>
+    <text x="58" y="750" font-size="11" font-weight="600" fill="#1E293B">02-add-nodepool.sh</text>
+    <text x="58" y="768" font-size="11" font-weight="600" fill="#1E293B">03-inspect-and-scale.sh</text>
+    <text x="58" y="786" font-size="11" font-weight="600" fill="#1E293B">04-zero-downtime-rollout.sh</text>
+    <text x="58" y="804" font-size="11" font-weight="600" fill="#DC2626">99-teardown.sh (Cost-safe)</text>
+    <text x="58" y="828" font-size="11" fill="#475569">validate-local.sh:</text>
+    <text x="58" y="845" font-size="10.5" fill="#475569">bash -n + kubectl --dry-run</text>
+  </g>
+
+  <!-- MAIN GCP BOUNDARY -->
+  <rect x="295" y="95" width="1265" height="845" rx="12" fill="#FAFCFF" stroke="#1A73E8" stroke-width="2" stroke-dasharray="8 5"/>
+  <!-- GCP Header Badge -->
+  <rect x="315" y="82" width="375" height="28" rx="6" fill="#1A73E8"/>
+  <text x="502" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Google Cloud Platform (GCP) — PROJECT_ID / ZONE</text>
+
+  <!-- TOP ROW INSIDE GCP: Control Plane & Observability -->
+  <!-- GKE Control Plane -->
+  <g filter="url(#shadow)">
+    <rect x="330" y="130" width="560" height="135" rx="10" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+    <rect x="330" y="130" width="560" height="32" rx="10" fill="#E8F0FE"/>
+    <rect x="330" y="150" width="560" height="12" fill="#E8F0FE"/>
+    <text x="350" y="151" font-size="13.5" font-weight="700" fill="#1967D2">GKE Managed Control Plane (Regular Channel)</text>
+    <text x="872" y="151" text-anchor="end" font-size="11.5" font-weight="600" fill="#1967D2">Cluster: gke-prod-lab</text>
+
+    <rect x="348" y="176" width="165" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="430" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">Cluster Add-ons</text>
+    <text x="430" y="214" text-anchor="middle" font-size="11" fill="#475569">HttpLoadBalancing</text>
+    <text x="430" y="230" text-anchor="middle" font-size="11" fill="#475569">HorizontalPodAutoscaling</text>
+
+    <rect x="528" y="176" width="165" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="610" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">Node Management</text>
+    <text x="610" y="214" text-anchor="middle" font-size="11" fill="#475569">Cluster Autoscaler</text>
+    <text x="610" y="230" text-anchor="middle" font-size="11" fill="#475569">Auto-Repair &amp; Upgrade</text>
+
+    <rect x="708" y="176" width="165" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="790" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">Kube API &amp; Controllers</text>
+    <text x="790" y="214" text-anchor="middle" font-size="11" fill="#475569">Deployment / ReplicaSet</text>
+    <text x="790" y="230" text-anchor="middle" font-size="11" fill="#475569">Endpoints / PDB / HPA</text>
+  </g>
+
+  <!-- Cloud Logging & Monitoring + Probe Lab Callout -->
+  <g filter="url(#shadow)">
+    <rect x="920" y="130" width="605" height="135" rx="10" fill="#FFFFFF" stroke="#DB4437" stroke-width="1.5"/>
+    <rect x="920" y="130" width="605" height="32" rx="10" fill="#FCE8E6"/>
+    <rect x="920" y="150" width="605" height="12" fill="#FCE8E6"/>
+    <text x="940" y="151" font-size="13.5" font-weight="700" fill="#C5221F">Cloud Observability &amp; SRE Incident Lab</text>
+
+    <rect x="938" y="176" width="265" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="1070" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">Cloud Logging &amp; Monitoring</text>
+    <text x="1070" y="214" text-anchor="middle" font-size="11" fill="#475569">--logging=SYSTEM,WORKLOAD</text>
+    <text x="1070" y="230" text-anchor="middle" font-size="11" fill="#475569">--monitoring=SYSTEM,WORKLOAD</text>
+
+    <rect x="1218" y="176" width="290" height="72" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="1363" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">Module 2 Lab: Probe Triage</text>
+    <text x="1363" y="214" text-anchor="middle" font-size="11" fill="#78350F">Broken: /wrong-healthz -&gt; 0/3 READY</text>
+    <text x="1363" y="230" text-anchor="middle" font-size="11" fill="#0F9D58" font-weight="600">Fixed: /healthz -&gt; Endpoints Populated</text>
+  </g>
+
+  <!-- GKE VPC / CLUSTER WORKER BOUNDARY -->
+  <rect x="330" y="295" width="1195" height="620" rx="12" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="350" y="282" width="335" height="26" rx="5" fill="#7C3AED"/>
+  <text x="517" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">VPC / Namespace: prod-app (IP Alias Native)</text>
+
+  <!-- Traffic Entry: LoadBalancer Service -->
+  <g filter="url(#shadow)">
+    <rect x="355" y="335" width="235" height="145" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+    <rect x="355" y="335" width="235" height="30" rx="10" fill="#FEF3C7"/>
+    <rect x="355" y="353" width="235" height="12" fill="#FEF3C7"/>
+    <text x="472" y="355" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">Service (LoadBalancer)</text>
+    <text x="472" y="384" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">gke-web-api</text>
+    <text x="472" y="404" text-anchor="middle" font-size="11" fill="#475569">Port :80 -&gt; TargetPort :8080</text>
+    <text x="472" y="422" text-anchor="middle" font-size="11" fill="#475569">Routes ONLY to Ready Pods</text>
+    <rect x="372" y="436" width="201" height="30" rx="5" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="472" y="455" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Endpoints: 3 Ready Pods</text>
+  </g>
+
+  <!-- Config & Policy Strip (Right of LoadBalancer) -->
+  <g filter="url(#shadow)">
+    <rect x="620" y="335" width="880" height="145" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="640" y="360" font-size="13" font-weight="700" fill="#0F172A">Production Governance, Configuration &amp; Rollout Controls</text>
+
+    <!-- ConfigMap -->
+    <rect x="640" y="375" width="200" height="90" rx="7" fill="#F0F9FF" stroke="#0284C7"/>
+    <text x="740" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#0369A1">ConfigMaps</text>
+    <text x="740" y="415" text-anchor="middle" font-size="11" fill="#334155">app-config (envFrom / env)</text>
+    <text x="740" y="432" text-anchor="middle" font-size="11" fill="#334155">nginx-app-template</text>
+    <text x="740" y="449" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0369A1">APP_VERSION: v1.0.0 -&gt; v2.0.0</text>
+
+    <!-- PDB -->
+    <rect x="855" y="375" width="200" height="90" rx="7" fill="#FEF2F2" stroke="#EF4444"/>
+    <text x="955" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">PodDisruptionBudget</text>
+    <text x="955" y="415" text-anchor="middle" font-size="11" fill="#334155">policy/v1: gke-web-api-pdb</text>
+    <text x="955" y="432" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B">minAvailable: 2</text>
+    <text x="955" y="449" text-anchor="middle" font-size="10.5" fill="#475569">Protects voluntary node drains</text>
+
+    <!-- HPA -->
+    <rect x="1070" y="375" width="200" height="90" rx="7" fill="#F0FDF4" stroke="#16A34A"/>
+    <text x="1170" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">HPA (autoscaling/v2)</text>
+    <text x="1170" y="415" text-anchor="middle" font-size="11" fill="#334155">Target CPU: 70% avg</text>
+    <text x="1170" y="432" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">minReplicas: 3 | max: 10</text>
+    <text x="1170" y="449" text-anchor="middle" font-size="10.5" fill="#475569">Manual scale: kubectl scale</text>
+
+    <!-- RollingUpdate Strategy -->
+    <rect x="1285" y="375" width="198" height="90" rx="7" fill="#FAF5FF" stroke="#9333EA"/>
+    <text x="1384" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#7E22CE">RollingUpdate Strategy</text>
+    <text x="1384" y="415" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">maxUnavailable: 0</text>
+    <text x="1384" y="432" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">maxSurge: 1 | preStop: 5s</text>
+    <text x="1384" y="449" text-anchor="middle" font-size="10.5" fill="#475569">Rollback: kubectl rollout undo</text>
+  </g>
+
+  <!-- NODE POOLS CONTAINER -->
+  <!-- Default Pool + Custom Workload Pool -->
+  <rect x="355" y="510" width="1145" height="385" rx="10" fill="#FFFFFF" stroke="#0F9D58" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="555" y="497" width="490" height="26" rx="5" fill="#0F9D58"/>
+  <text x="800" y="515" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Autoscaling Node Pools (Default: 1..4 nodes | Workload Pool: 1..5 nodes)</text>
+  <text x="1482" y="528" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F9D58">podAntiAffinity (topologyKey: kubernetes.io/hostname)</text>
+
+  <!-- Node 1 -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="545" width="340" height="325" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="380" y="545" width="340" height="30" rx="8" fill="#E2E8F0"/>
+    <rect x="380" y="563" width="340" height="12" fill="#E2E8F0"/>
+    <text x="396" y="565" font-size="12.5" font-weight="700" fill="#1E293B">Worker Node 1 (e2-medium / workload=app)</text>
+
+    <!-- Pod 1 -->
+    <rect x="400" y="592" width="300" height="255" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+    <rect x="400" y="592" width="300" height="30" rx="8" fill="#DBEAFE"/>
+    <rect x="400" y="610" width="300" height="12" fill="#DBEAFE"/>
+    <text x="415" y="612" font-size="12" font-weight="700" fill="#1E40AF">Pod: gke-web-api-1</text>
+    <text x="686" y="612" text-anchor="end" font-size="11" font-weight="700" fill="#0F9D58">1/1 READY</text>
+
+    <text x="416" y="642" font-size="11" font-weight="600" fill="#0F172A">Image: nginx-unprivileged:1.27-alpine (:8080)</text>
+    <text x="416" y="662" font-size="11" fill="#475569">Security: runAsNonRoot, drop ALL caps</text>
+    <rect x="416" y="676" width="268" height="44" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+    <text x="426" y="694" font-size="10.5" font-weight="700" fill="#166534">Probes (HTTP GET /healthz)</text>
+    <text x="426" y="710" font-size="10.5" fill="#15803D">readinessProbe (3s/5s) | livenessProbe (10s/10s)</text>
+
+    <rect x="416" y="730" width="268" height="44" rx="5" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="426" y="748" font-size="10.5" font-weight="700" fill="#1E40AF">Resources (Guaranteed bounds)</text>
+    <text x="426" y="764" font-size="10.5" fill="#1D4ED8">req: 100m / 128Mi | lim: 250m / 256Mi</text>
+
+    <rect x="416" y="784" width="268" height="44" rx="5" fill="#FFFBEB" stroke="#FCD34D"/>
+    <text x="426" y="802" font-size="10.5" font-weight="700" fill="#92400E">Graceful Drain</text>
+    <text x="426" y="818" font-size="10.5" fill="#78350F">preStop: sleep 5s | terminationGrace: 30s</text>
+  </g>
+
+  <!-- Node 2 -->
+  <g filter="url(#shadow)">
+    <rect x="755" y="545" width="340" height="325" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="755" y="545" width="340" height="30" rx="8" fill="#E2E8F0"/>
+    <rect x="755" y="563" width="340" height="12" fill="#E2E8F0"/>
+    <text x="771" y="565" font-size="12.5" font-weight="700" fill="#1E293B">Worker Node 2 (e2-medium / workload=app)</text>
+
+    <!-- Pod 2 -->
+    <rect x="775" y="592" width="300" height="255" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+    <rect x="775" y="592" width="300" height="30" rx="8" fill="#DBEAFE"/>
+    <rect x="775" y="610" width="300" height="12" fill="#DBEAFE"/>
+    <text x="790" y="612" font-size="12" font-weight="700" fill="#1E40AF">Pod: gke-web-api-2</text>
+    <text x="1061" y="612" text-anchor="end" font-size="11" font-weight="700" fill="#0F9D58">1/1 READY</text>
+
+    <text x="791" y="642" font-size="11" font-weight="600" fill="#0F172A">Image: nginx-unprivileged:1.27-alpine (:8080)</text>
+    <text x="791" y="662" font-size="11" fill="#475569">Security: runAsNonRoot, drop ALL caps</text>
+    <rect x="791" y="676" width="268" height="44" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+    <text x="801" y="694" font-size="10.5" font-weight="700" fill="#166534">Probes (HTTP GET /healthz)</text>
+    <text x="801" y="710" font-size="10.5" fill="#15803D">readinessProbe (3s/5s) | livenessProbe (10s/10s)</text>
+
+    <rect x="791" y="730" width="268" height="44" rx="5" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="801" y="748" font-size="10.5" font-weight="700" fill="#1E40AF">Resources (Guaranteed bounds)</text>
+    <text x="801" y="764" font-size="10.5" fill="#1D4ED8">req: 100m / 128Mi | lim: 250m / 256Mi</text>
+
+    <rect x="791" y="784" width="268" height="44" rx="5" fill="#FFFBEB" stroke="#FCD34D"/>
+    <text x="801" y="802" font-size="10.5" font-weight="700" fill="#92400E">Graceful Drain</text>
+    <text x="801" y="818" font-size="10.5" fill="#78350F">preStop: sleep 5s | terminationGrace: 30s</text>
+  </g>
+
+  <!-- Node 3 (with Surge v2 Pod preview) -->
+  <g filter="url(#shadow)">
+    <rect x="1130" y="545" width="345" height="325" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="1130" y="545" width="345" height="30" rx="8" fill="#E2E8F0"/>
+    <rect x="1130" y="563" width="345" height="12" fill="#E2E8F0"/>
+    <text x="1146" y="565" font-size="12.5" font-weight="700" fill="#1E293B">Worker Node 3 (e2-medium / workload=app)</text>
+
+    <!-- Pod 3 -->
+    <rect x="1150" y="592" width="305" height="165" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+    <rect x="1150" y="592" width="305" height="30" rx="8" fill="#DBEAFE"/>
+    <rect x="1150" y="610" width="305" height="12" fill="#DBEAFE"/>
+    <text x="1165" y="612" font-size="12" font-weight="700" fill="#1E40AF">Pod: gke-web-api-3 (v1)</text>
+    <text x="1441" y="612" text-anchor="end" font-size="11" font-weight="700" fill="#0F9D58">1/1 READY</text>
+    <text x="1166" y="640" font-size="11" fill="#475569">Probes: /healthz | req: 100m/128Mi</text>
+    <text x="1166" y="658" font-size="11" fill="#475569">ConfigMap envFrom: app-config</text>
+    <text x="1166" y="676" font-size="11" fill="#475569">Drained only after v2 Pod passes</text>
+    <text x="1166" y="694" font-size="11" fill="#475569">readinessProbe (maxUnavailable: 0)</text>
+    <rect x="1166" y="706" width="273" height="36" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+    <text x="1302" y="728" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803D">Protected by PDB (minAvailable: 2)</text>
+
+    <!-- Surge Pod v2 -->
+    <rect x="1150" y="768" width="305" height="82" rx="8" fill="#FAF5FF" stroke="#9333EA" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="1166" y="790" font-size="12" font-weight="700" fill="#7E22CE">Surge Pod: gke-web-api-v2 (maxSurge: 1)</text>
+    <text x="1166" y="810" font-size="11" fill="#581C87">Created first during RollingUpdate (v1 -&gt; v2)</text>
+    <text x="1166" y="828" font-size="11" fill="#581C87">Joins Endpoints before any v1 Pod terminates</text>
+  </g>
+
+  <!-- ARROWS / CONNECTORS -->
+  <!-- SRE -> GKE Control Plane -->
+  <path d="M 255 198 L 326 198" fill="none" stroke="#1A73E8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <!-- Clients -> LoadBalancer -->
+  <path d="M 255 505 L 308 505 L 308 408 L 351 408" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <!-- Automation Scripts -> Control Plane -->
+  <path d="M 255 770 L 278 770 L 278 228 L 326 228" fill="none" stroke="#374151" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <!-- Control Plane -> Logging -->
+  <path d="M 890 198 L 916 198" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- Control Plane -> Cluster / Node Pools -->
+  <path d="M 740 265 L 740 295" fill="none" stroke="#1A73E8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <!-- LoadBalancer -> Worker Pods -->
+  <path d="M 472 480 L 472 588" fill="none" stroke="#0F9D58" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 520 480 L 520 532 L 925 532 L 925 588" fill="none" stroke="#0F9D58" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 520 532 L 1302 532 L 1302 588" fill="none" stroke="#0F9D58" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+</svg>

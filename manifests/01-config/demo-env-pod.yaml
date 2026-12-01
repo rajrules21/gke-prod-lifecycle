@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: env-injection-demo
+  namespace: prod-app
+  labels:
+    app: env-demo
+spec:
+  restartPolicy: Never
+  containers:
+    - name: app
+      image: nginxinc/nginx-unprivileged:1.27-alpine
+      ports:
+        - containerPort: 8080
+      # Multi-variable injection via ConfigMap
+      envFrom:
+        - configMapRef:
+            name: app-config
+      # Direct single-variable injection + selective key reference
+      env:
+        - name: DEPLOYMENT_MODE
+          value: "single-var-demo"
+        - name: TARGET_TIER
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: SERVICE_TIER
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          cpu: 200m
+          memory: 128Mi
+      volumeMounts:
+        - name: nginx-templates
+          mountPath: /etc/nginx/templates
+          readOnly: true
+  volumes:
+    - name: nginx-templates
+      configMap:
+        name: nginx-app-template
