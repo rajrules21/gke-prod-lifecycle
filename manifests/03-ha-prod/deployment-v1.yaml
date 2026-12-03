@@ -1,3 +1,5 @@
+# Production-hardened v1 Deployment: 3 replicas, zero-downtime RollingUpdate,
+# node anti-affinity, preStop graceful drain, securityContext, and bounded resources.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -9,6 +11,7 @@ metadata:
 spec:
   replicas: 3
   revisionHistoryLimit: 5
+  # Create 1 surge pod first and never terminate old pods until new ones are Ready
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -24,10 +27,12 @@ spec:
         version: v1
     spec:
       terminationGracePeriodSeconds: 30
+      # Enforce non-root execution and default runtime seccomp profile
       securityContext:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      # Prefer spreading replicas across distinct nodes without blocking scheduling on smaller clusters
       affinity:
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -46,6 +51,7 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+          # Bulk-inject environment variables from app-config ConfigMap
           envFrom:
             - configMapRef:
                 name: app-config
@@ -57,6 +63,7 @@ spec:
             preStop:
               exec:
                 command: ["/bin/sh", "-c", "sleep 5"]
+          # Readiness controls Service Endpoint membership; Liveness restarts hung containers
           readinessProbe:
             httpGet:
               path: /healthz
@@ -74,6 +81,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 2
             failureThreshold: 3
+          # Explicit requests for scheduling/HPA and limits to prevent OOM/CPU starvation
           resources:
             requests:
               cpu: 100m

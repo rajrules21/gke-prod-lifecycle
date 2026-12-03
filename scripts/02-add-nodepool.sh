@@ -18,10 +18,12 @@ require_cmd gcloud
 require_cmd kubectl
 require_project_id
 
+# Optional scheduling taint (e.g., "workload=app:NoSchedule") to repel unrelated pods
 NODE_TAINTS="${NODE_TAINTS:-}"
 
 log_info "Creating custom node pool '${WORKLOAD_POOL_NAME}' in cluster '${CLUSTER_NAME}'..."
 
+# Build gcloud arguments as an array to handle optional taints safely
 CREATE_ARGS=(
   container node-pools create "${WORKLOAD_POOL_NAME}"
   --project="${PROJECT_ID}"
@@ -37,12 +39,14 @@ CREATE_ARGS=(
   --node-labels="workload=app,tier=production"
 )
 
+# Append --node-taints only when explicitly configured by the caller
 if [[ -n "${NODE_TAINTS}" ]]; then
   CREATE_ARGS+=(--node-taints="${NODE_TAINTS}")
 fi
 
 gcloud "${CREATE_ARGS[@]}"
 
+# Verify the new node pool is registered and labels appear on Kubernetes Node objects
 log_info "Listing node pools and node labels..."
 gcloud container node-pools list \
   --project="${PROJECT_ID}" \

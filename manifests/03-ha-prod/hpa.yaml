@@ -1,3 +1,4 @@
+# Automatically scale Deployment replicas between 3 and 10 when average CPU utilization > 70%
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:

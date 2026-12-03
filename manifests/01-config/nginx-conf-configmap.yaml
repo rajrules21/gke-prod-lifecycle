@@ -1,3 +1,5 @@
+# Nginx server template processed by the unprivileged image's envsubst entrypoint
+# to inject APP_VERSION, APP_ENV, LOG_LEVEL, and pod HOSTNAME dynamically at startup.
 apiVersion: v1
 kind: ConfigMap
 metadata:

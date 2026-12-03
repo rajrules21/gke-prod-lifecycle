@@ -23,6 +23,7 @@ STATS_FILE="$(mktemp)"
 PF_PID=""
 POLL_PID=""
 
+# Ensure background HTTP poller, port-forward, and temp stats file always clean up on exit
 cleanup() {
   if [[ -n "${POLL_PID}" ]] && kill -0 "${POLL_PID}" 2>/dev/null; then
     kill "${POLL_PID}" 2>/dev/null || true
@@ -36,6 +37,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Prefer the GKE LoadBalancer external IP; fall back to kubectl port-forward locally
 resolve_target_url() {
   local lb_ip
   lb_ip="$(kubectl get svc "${APP_NAME}" -n "${NAMESPACE}" -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null || true)"
@@ -55,6 +57,7 @@ resolve_target_url() {
 TARGET_URL="$(resolve_target_url)"
 log_info "Polling Service endpoint at '${TARGET_URL}/' during rollout..."
 
+# Start continuous background traffic probe to detect any dropped request during v1 -> v2
 (
   while true; do
     code="$(curl -sS -m 2 -o /dev/null -w '%{http_code}' "${TARGET_URL}/" || echo "000")"
@@ -65,9 +68,10 @@ log_info "Polling Service endpoint at '${TARGET_URL}/' during rollout..."
 ) &
 POLL_PID=$!
 
-# Capture baseline responses before applying v2
+# Capture baseline v1 HTTP 200 responses before applying v2
 sleep 2
 
+# Apply updated ConfigMap and v2 Deployment to trigger RollingUpdate (maxUnavailable=0, maxSurge=1)
 log_info "Applying v2 ConfigMap and Deployment manifests..."
 kubectl apply -f "${REPO_ROOT}/manifests/04-rollout-v2/configmap-app-v2.yaml"
 kubectl apply -f "${REPO_ROOT}/manifests/04-rollout-v2/deployment-v2.yaml"
@@ -75,13 +79,14 @@ kubectl apply -f "${REPO_ROOT}/manifests/04-rollout-v2/deployment-v2.yaml"
 log_info "Monitoring rollout status..."
 kubectl rollout status deployment "${APP_NAME}" -n "${NAMESPACE}" --timeout=120s
 
-# Allow a few post-rollout checks
+# Allow post-rollout checks against v2 pods before stopping the poller
 sleep 2
 
 kill "${POLL_PID}" 2>/dev/null || true
 wait "${POLL_PID}" 2>/dev/null || true
 POLL_PID=""
 
+# Fail the script if any single probe returned a non-200 HTTP status
 TOTAL_REQS="$(wc -l < "${STATS_FILE}" | tr -d ' ')"
 FAILED_REQS="$(awk '$2 != "200" { count++ } END { print count+0 }' "${STATS_FILE}")"
 
@@ -95,6 +100,7 @@ fi
 log_info "Inspecting rollout revision history..."
 kubectl rollout history deployment "${APP_NAME}" -n "${NAMESPACE}"
 
+# Optional rollback demonstration restoring revision 1
 if [[ "${PERFORM_ROLLBACK}" == "true" ]]; then
   log_info "PERFORM_ROLLBACK=true -> Rolling back '${APP_NAME}' to previous revision..."
   kubectl rollout undo deployment "${APP_NAME}" -n "${NAMESPACE}"

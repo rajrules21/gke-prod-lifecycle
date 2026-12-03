@@ -1,3 +1,5 @@
+# v2 Deployment manifest used by 04-zero-downtime-rollout.sh to demonstrate
+# zero-downtime RollingUpdate (v1.0.0 -> v2.0.0) and revision rollback history.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
