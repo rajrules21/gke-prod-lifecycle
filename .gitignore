@@ -11,5 +11,6 @@ kubeconfig*
 .DS_Store
 Thumbs.db
 
-# Local study notes
+# Local study notes & screenshots
 SRE-STUDY-GUIDE.md
+images/

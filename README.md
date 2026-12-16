@@ -19,8 +19,9 @@ An end-to-end, hands-on **Google Kubernetes Engine (GKE)** operations repository
 ```text
 gke-prod-lifecycle/
 ├── .gitattributes                         # Enforce LF line endings for Bash scripts and manifests
-├── .gitignore                             # Ignore local kubeconfig files, logs, and OS artifacts
+├── .gitignore                             # Ignore local kubeconfig files, logs, screenshots, and OS artifacts
 ├── README.md                              # Project overview, architecture diagram, and SRE guide
+├── kind-cluster.yaml                      # Multi-node kind topology (1 control-plane + 3 workers) for offline proofing
 ├── spec.md                                # Functional specification across all three modules
 ├── docs/
 │   ├── architecture.png                   # Detailed GKE lifecycle & HA component diagram
@@ -30,6 +31,7 @@ gke-prod-lifecycle/
 │   └── readiness-probe-runbook.md         # Incident triage & remediation runbook for Module 2 lab
 ├── scripts/
 │   ├── common.sh                          # Shared defaults, validation helpers, and logging utilities
+│   ├── 00-local-kind.sh                   # Offline helper: create, inspect, or delete local kind cluster
 │   ├── 01-create-cluster.sh               # Module 1: Provision GKE cluster, autoscaling pool & add-ons
 │   ├── 02-add-nodepool.sh                 # Module 1: Add custom workload node pool (labels & optional taints)
 │   ├── 03-inspect-and-scale.sh            # Module 3: Inspect rollout/pods/RS/logs & scale replicas + HPA
@@ -97,11 +99,19 @@ gke-prod-lifecycle/
 - [`kubectl`](https://kubernetes.io/docs/tasks/tools/) and `bash` installed locally.
 - *(Optional)* `kind` or Docker Desktop Kubernetes if running the manifests locally without GKE.
 
-### 1. Local Offline Validation (Zero Cloud Cost)
+### 1. Local Offline Testing & Validation (Zero Cloud Cost)
+Before provisioning real GCP resources, you can spin up a 4-node local Kubernetes cluster with [`kind-cluster.yaml`](./kind-cluster.yaml) (`1` control-plane + `3` workers) to verify `podAntiAffinity`, `PodDisruptionBudget`, probe debugging, and rolling updates completely offline:
+
 ```bash
+# Create the 4-node kind cluster, wait for Ready nodes, and validate all manifests
+./scripts/00-local-kind.sh up
+
+# Or run standalone syntax & manifest checks at any time
 ./scripts/validate-local.sh
+
+# Tear down the local cluster when finished
+./scripts/00-local-kind.sh down
 ```
-Runs `bash -n` across all `scripts/*.sh` files and validates every Kubernetes manifest (using `kubectl apply --dry-run=client` when a cluster is active, or `kubeconform` / offline YAML structure checks when disconnected).
 
 ### 2. Provision GKE Cluster & Autoscaling Node Pool
 ```bash

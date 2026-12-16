@@ -1,0 +1,10 @@
+# Multi-node kind (Kubernetes in Docker) topology for zero-cost offline testing
+# and proofing of PodAntiAffinity, PodDisruptionBudget, and RollingUpdate behavior
+# prior to provisioning live Google Kubernetes Engine (GKE) infrastructure.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
+  - role: worker

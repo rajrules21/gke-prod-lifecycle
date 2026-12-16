@@ -19,7 +19,7 @@ data:
             return 200 "ok\n";
         }
 
-        location / {
+        location = / {
             default_type application/json;
             return 200 '{"status":"ok","version":"${APP_VERSION}","env":"${APP_ENV}","log_level":"${LOG_LEVEL}","pod":"${HOSTNAME}"}\n';
         }
