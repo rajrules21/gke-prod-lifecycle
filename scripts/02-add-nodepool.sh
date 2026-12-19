@@ -30,6 +30,8 @@ CREATE_ARGS=(
   --cluster="${CLUSTER_NAME}"
   --zone="${ZONE}"
   --machine-type="${WORKLOAD_MACHINE_TYPE}"
+  --disk-type="${WORKLOAD_DISK_TYPE}"
+  --disk-size="${WORKLOAD_DISK_SIZE}"
   --num-nodes="${WORKLOAD_MIN_NODES}"
   --enable-autoscaling
   --min-nodes="${WORKLOAD_MIN_NODES}"

@@ -31,6 +31,8 @@ gcloud container clusters create "${CLUSTER_NAME}" \
   --project="${PROJECT_ID}" \
   --zone="${ZONE}" \
   --machine-type="${MACHINE_TYPE}" \
+  --disk-type="${DISK_TYPE}" \
+  --disk-size="${DISK_SIZE}" \
   --num-nodes="${INITIAL_NODES}" \
   --enable-autoscaling \
   --min-nodes="${MIN_NODES}" \
@@ -40,7 +42,7 @@ gcloud container clusters create "${CLUSTER_NAME}" \
   --enable-ip-alias \
   --addons=HttpLoadBalancing,HorizontalPodAutoscaling \
   --logging=SYSTEM,WORKLOAD \
-  --monitoring=SYSTEM,WORKLOAD \
+  --monitoring=SYSTEM \
   --release-channel=regular \
   --labels="env=lab,managed-by=gcloud-script"
 

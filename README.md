@@ -65,7 +65,7 @@ gke-prod-lifecycle/
 ### 1. Cluster Provisioning & Autoscaling (`gcloud`)
 - **Automated Cluster Creation (`scripts/01-create-cluster.sh`):** Provisions a GKE Standard cluster parameterized via `PROJECT_ID`, `ZONE`, `CLUSTER_NAME`, `MACHINE_TYPE`, `MIN_NODES`, and `MAX_NODES`, enabling autoscaling, auto-repair, and auto-upgrade.
 - **Custom Workload Node Pool (`scripts/02-add-nodepool.sh`):** Adds a dedicated node pool (`workload=app,tier=production`) with independent autoscaling bounds and optional scheduling taints.
-- **Production Add-Ons & Telemetry:** Enables `HttpLoadBalancing`, `HorizontalPodAutoscaling`, and `--logging=SYSTEM,WORKLOAD` / `--monitoring=SYSTEM,WORKLOAD`.
+- **Production Add-Ons & Telemetry:** Enables `HttpLoadBalancing`, `HorizontalPodAutoscaling`, and `--logging=SYSTEM,WORKLOAD` / `--monitoring=SYSTEM`.
 - **Cost-Safe Teardown (`scripts/99-teardown.sh`):** Deletes the cluster with `--quiet` and checks for leftover forwarding rules or persistent disks.
 
 ### 2. Production-Hardened Deployments & Probe Debugging (`kubectl` & YAML)

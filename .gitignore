@@ -11,6 +11,7 @@ kubeconfig*
 .DS_Store
 Thumbs.db
 
-# Local study notes & screenshots
+# Local study notes, screenshots & content drafts
 SRE-STUDY-GUIDE.md
 images/
+portfolio-drafts/
